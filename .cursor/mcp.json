@@ -1,11 +1,12 @@
 {
-    "mcpServers": {
-        "laravel-boost": {
-            "command": "php",
-            "args": [
-                "artisan",
-                "boost:mcp"
-            ]
-        }
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "php",
+      "args": ["artisan", "boost:mcp"]
+    },
+    "mysql-navigator": {
+      "command": "python",
+      "args": [".cursor/run_mysql_navigator.py"]
     }
+  }
 }

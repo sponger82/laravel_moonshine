@@ -1,0 +1,37 @@
+---
+alwaysApply: true
+---
+<moonshine-guidelines>
+
+# MoonShine Guidelines
+
+Use these rules when working with the admin panel MoonShine in this project.
+
+## Version and docs
+
+- **Package:** moonshine/moonshine ^4.4
+- **Official docs (EN):** https://moonshine-laravel.com/en/docs/4.x/index
+- Prefer the docs above for API, fields, resources, and authentication. When in doubt, check the 4.x docs.
+
+## Project structure
+
+- **Resources:** `app/MoonShine/Resources/` — each resource in a subfolder (e.g. `User/UserResource.php`, `User/Pages/UserIndexPage.php`, `UserFormPage.php`, `UserDetailPage.php`).
+- **Layout:** `app/MoonShine/Layouts/MoonShineLayout.php` (custom layout if needed).
+- **Dashboard:** `app/MoonShine/Pages/Dashboard.php`.
+- **Registration:** Resources and pages are registered in `app/Providers/MoonShineServiceProvider.php` via `$core->resources([...])` and `$core->pages([...])`.
+
+## Conventions
+
+- **Resources:** Extend `MoonShine\Laravel\Resources\ModelResource`. Set `$model`, `$title`, and `pages()` (Index, Form, optional Detail). Fields are defined on **pages** (IndexPage, FormPage), not on the resource class.
+- **Fields (4.x):** Use `MoonShine\UI\Fields\*` (ID, Text, Email, Password, Date, Image, etc.) and `MoonShine\Laravel\Fields\Relationships\BelongsTo` for relations. Layout: `MoonShine\UI\Components\Layout\Box`, `Flex`, `Tabs`, `Tab` as needed.
+- **Auth:** Admin panel uses guard `moonshine` and model `MoonShine\Laravel\Models\MoonshineUser` (table `moonshine_users`). App users use `users` table and guard `web`. Do not mix the two unless the user explicitly asks to unify them.
+- **Creating resources:** Prefer `php artisan moonshine:resource ModelName` then adjust the generated files. Follow the structure of existing resources (e.g. `User`, `MoonShineUser`) for fields and validation.
+- **Menu:** Resources appear in the sidebar automatically when registered in `MoonShineServiceProvider`. Use attributes like `#[Icon('...')]`, `#[Group(...)]`, `#[Order(...)]` on the resource class for menu appearance.
+
+## Quick reference
+
+- Config: `config/moonshine.php` (auth, prefix, layout, etc.).
+- Auth config key: `moonshine.auth.model` for the admin user model.
+- Route prefix: default `admin` (e.g. `/admin`).
+
+</moonshine-guidelines>
